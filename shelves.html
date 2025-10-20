@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Калькулятор отверстий под полки</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ccc;
+  }
+  h2 { text-align: center; }
+  label { display: block; margin-top: 12px; }
+  input { width: 100%; padding: 6px; font-size: 1em; }
+  button { margin-top: 16px; padding: 8px 16px; font-size: 1em; cursor: pointer; }
+  table { margin-top: 20px; border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #aaa; padding: 6px; text-align: center; }
+</style>
+</head>
+<body>
+
+<h2>Калькулятор отверстий под полки</h2>
+
+<label>Высота шкафа (мм):
+  <input type="number" id="height" value="500">
+</label>
+
+<label>Толщина крышки и дна (мм):
+  <input type="number" id="thickness" value="16.5">
+</label>
+
+<label>Толщина полки (мм):
+  <input type="number" id="shelf" value="16.5">
+</label>
+
+<label>Количество полок:
+  <input type="number" id="count" value="1">
+</label>
+
+<button onclick="calculate()">Рассчитать</button>
+
+<table id="result"></table>
+
+<script>
+function calculate() {
+  const H = parseFloat(document.getElementById('height').value);
+  const T = parseFloat(document.getElementById('thickness').value);
+  const S = parseFloat(document.getElementById('shelf').value);
+  const N = parseInt(document.getElementById('count').value);
+
+  const X = (H - (T + T + N * S)) / (N + 1);
+
+  let holes = [];
+  let hole = T + X + T + 5;
+  holes.push(hole);
+
+  for (let i = 1; i < N; i++) {
+    hole += X + S;
+    holes.push(hole);
+  }
+
+  const table = document.getElementById('result');
+  table.innerHTML = `
+    <tr><th>№ полки</th><th>Отверстие от верха (мм)</th></tr>
+    ${holes.map((h, i) => `
+      <tr><td>${i + 1}</td><td>${h.toFixed(2)}</td></tr>
+    `).join('')}
+  `;
+
+  console.log({H, T, S, N, X, holes});
+}
+</script>
+
+</body>
+</html>
